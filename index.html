@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kingdom Seeds '26</title>
+
+
+<style>
+
+/* =========================
+RESET
+========================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins', Arial, sans-serif;
+line-height:1.6;
+color:#222;
+overflow-x:hidden;
+}
+
+
+/* =========================
+HEADER
+========================= */
+
+header{
+position:relative;
+width:100%;
+background:#000;
+z-index:100;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:8px clamp(12px,5vw,80px);
+background:#000;
+}
+
+
+/* =========================
+LOGO
+========================= */
+
+.church-logo{
+position:relative;
+width:clamp(60px,8vw,120px);
+height:clamp(60px,8vw,120px);
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.church-logo img{
+width:90%;
+height:90%;
+object-fit:contain;
+z-index:2;
+}
+
+.logo-glow{
+position:absolute;
+width:100%;
+height:100%;
+background:white;
+border-radius:50%;
+filter:blur(35px);
+opacity:.7;
+z-index:1;
+}
+
+
+/* =========================
+NAVIGATION
+========================= */
+
+nav ul{
+display:flex;
+gap:clamp(8px,3vw,30px);
+list-style:none;
+}
+
+nav ul a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+font-size:clamp(10px,1.5vw,17px);
+white-space:nowrap;
+}
+
+nav ul a:hover{
+color:#d4af37;
+}
+
+
+/* =====================================================
+HERO
+===================================================== */
+
+.hero{
+
+position:relative;
+
+min-height:calc(100svh - 110px);
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+text-align:center;
+
+color:white;
+
+overflow:hidden;
+
+isolation:isolate;
+
+}
+
+
+/* =====================================================
+SAME IMAGE USED AS NATURAL COLOR BACKGROUND
+
+This fills the side spaces using the colors
+from the same image.
+
+It does not replace or stretch the main image.
+===================================================== */
+
+.hero::before{
+
+content:"";
+
+position:absolute;
+
+inset:-30px;
+
+background-image:url("mcn0.jpg");
+
+background-size:cover;
+
+background-position:center;
+
+background-repeat:no-repeat;
+
+filter:blur(18px);
+
+transform:scale(1.08);
+
+z-index:-2;
+
+}
+
+
+/* =====================================================
+MAIN IMAGE
+
+The complete original image remains visible.
+No stretching.
+No cropping.
+===================================================== */
+
+.hero-image{
+
+position:absolute;
+
+inset:0;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+z-index:0;
+
+}
+
+
+.hero-image img{
+
+width:100%;
+
+height:100%;
+
+object-fit:contain;
+
+object-position:center;
+
+display:block;
+
+}
+
+
+/* =====================================================
+HERO CONTENT
+===================================================== */
+
+.hero-content{
+
+position:relative;
+
+z-index:2;
+
+width:100%;
+
+max-width:1200px;
+
+padding:clamp(20px,5vw,60px);
+
+}
+
+
+.hero h1{
+
+font-family:Georgia,serif;
+
+font-size:clamp(35px,6vw,75px);
+
+line-height:1.15;
+
+text-shadow:0 3px 10px rgba(0,0,0,.8);
+
+}
+
+
+.hero h1 span{
+
+color:#d4af37;
+
+}
+
+
+.hero p{
+
+font-size:clamp(13px,2vw,19px);
+
+max-width:950px;
+
+margin:25px auto;
+
+text-shadow:0 2px 8px rgba(0,0,0,.8);
+
+}
+
+
+/* =========================
+COUNTDOWN
+========================= */
+
+.countdown{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+gap:clamp(5px,1.5vw,15px);
+
+margin:30px auto;
+
+flex-wrap:nowrap;
+
+}
+
+
+.countdown div{
+
+background:white;
+
+color:black;
+
+width:clamp(62px,10vw,110px);
+
+height:clamp(70px,10vw,105px);
+
+border-radius:15px;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+text-align:center;
+
+font-size:clamp(9px,1.5vw,15px);
+
+font-weight:bold;
+
+padding:5px;
+
+overflow:hidden;
+
+white-space:nowrap;
+
+}
+
+
+.countdown span{
+
+display:block;
+
+font-size:clamp(20px,4vw,38px);
+
+font-weight:bold;
+
+line-height:1;
+
+margin-bottom:5px;
+
+}
+
+
+/* =========================
+BUTTON
+========================= */
+
+.btn{
+
+display:inline-block;
+
+background:#d4af37;
+
+color:black;
+
+padding:15px 35px;
+
+border-radius:30px;
+
+text-decoration:none;
+
+font-weight:bold;
+
+}
+
+
+/* =========================
+SECTIONS
+========================= */
+
+section{
+
+padding:
+
+clamp(50px,8vw,90px)
+
+clamp(20px,8vw,120px);
+
+text-align:center;
+
+}
+
+
+section h2{
+
+font-family:Georgia,serif;
+
+font-size:clamp(26px,4vw,40px);
+
+margin-bottom:25px;
+
+}
+
+
+section p{
+
+max-width:950px;
+
+margin:auto;
+
+}
+
+
+/* =========================
+CARDS
+========================= */
+
+.cards{
+
+display:grid;
+
+grid-template-columns:
+
+repeat(auto-fit,minmax(260px,1fr));
+
+gap:30px;
+
+margin-top:40px;
+
+}
+
+
+.card{
+
+padding:30px;
+
+border-radius:20px;
+
+box-shadow:
+
+0 5px 20px rgba(0,0,0,.15);
+
+}
+
+
+.card h3{
+
+color:#d4af37;
+
+margin-bottom:15px;
+
+}
+
+
+/* =========================
+GIVING
+========================= */
+
+#seed{
+
+background:#f5f5f5;
+
+}
+
+
+.giving-box{
+
+display:flex;
+
+justify-content:center;
+
+margin-top:30px;
+
+}
+
+
+.give-card{
+
+background:white;
+
+width:min(100%,350px);
+
+padding:35px;
+
+border-radius:20px;
+
+box-shadow:
+
+0 5px 20px rgba(0,0,0,.15);
+
+}
+
+
+.give-card h3{
+
+color:#d4af37;
+
+}
+
+
+.give-btn{
+
+margin-top:15px;
+
+background:#d4af37;
+
+color:black;
+
+padding:12px 30px;
+
+border:none;
+
+border-radius:30px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+}
+
+
+/* =========================
+GALLERY
+========================= */
+
+#gallery{
+
+background:#111;
+
+color:white;
+
+}
+
+
+.gallery-btn{
+
+display:inline-block;
+
+margin-top:25px;
+
+background:#d4af37;
+
+color:black;
+
+padding:15px 35px;
+
+border-radius:30px;
+
+text-decoration:none;
+
+font-weight:bold;
+
+}
+
+
+/* =========================
+MOBILE MONEY
+========================= */
+
+.modal{
+
+display:none;
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+height:100%;
+
+background:rgba(0,0,0,.7);
+
+justify-content:center;
+
+align-items:center;
+
+z-index:200;
+
+}
+
+
+.modal-content{
+
+background:white;
+
+padding:35px;
+
+width:90%;
+
+max-width:400px;
+
+border-radius:20px;
+
+text-align:center;
+
+}
+
+
+.payment-option{
+
+display:block;
+
+background:#d4af37;
+
+color:black;
+
+padding:15px;
+
+margin:15px 0;
+
+border-radius:30px;
+
+text-decoration:none;
+
+font-weight:bold;
+
+}
+
+
+.close{
+
+background:black;
+
+color:white;
+
+padding:10px 25px;
+
+border:none;
+
+border-radius:20px;
+
+cursor:pointer;
+
+}
+
+
+/* =========================
+FOOTER
+========================= */
+
+footer{
+
+background:black;
+
+color:white;
+
+padding:25px;
+
+text-align:center;
+
+}
+
+
+/* =====================================================
+PHONES
+===================================================== */
+
+@media(max-width:600px){
+
+
+/* BLACK HEADER EXTENDS A LITTLE DOWNWARD */
+
+header{
+
+padding-bottom:12px;
+
+}
+
+
+nav{
+
+padding:5px 10px;
+
+}
+
+
+.church-logo{
+
+width:60px;
+
+height:60px;
+
+}
+
+
+nav ul{
+
+gap:7px;
+
+}
+
+
+nav ul a{
+
+font-size:9px;
+
+}
+
+
+/* HERO */
+
+.hero{
+
+min-height:calc(100svh - 82px);
+
+}
+
+
+/* =====================================================
+IMPORTANT PHONE BEHAVIOUR
+
+The sides do not show a separate visible picture.
+
+The same image's natural colors fill the space,
+while the complete main image remains intact.
+===================================================== */
+
+.hero::before{
+
+background-size:cover;
+
+background-position:center;
+
+filter:blur(20px);
+
+transform:scale(1.12);
+
+}
+
+
+/* KEEP THE WHOLE IMAGE */
+
+.hero-image img{
+
+width:100%;
+
+height:100%;
+
+object-fit:contain;
+
+}
+
+
+/* CONTENT */
+
+.hero-content{
+
+padding:20px 10px;
+
+}
+
+
+.hero h1{
+
+font-size:clamp(30px,9vw,42px);
+
+}
+
+
+.hero p{
+
+font-size:13px;
+
+margin:18px auto;
+
+}
+
+
+/* HORIZONTAL COUNTDOWN */
+
+.countdown{
+
+gap:4px;
+
+margin:20px auto;
+
+}
+
+
+.countdown div{
+
+width:calc((100vw - 40px)/4);
+
+max-width:75px;
+
+height:72px;
+
+font-size:9px;
+
+padding:4px;
+
+}
+
+
+.countdown span{
+
+font-size:20px;
+
+margin-bottom:4px;
+
+}
+
+
+/* CARDS */
+
+.cards{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+
+/* =====================================================
+VERY SMALL PHONES
+===================================================== */
+
+@media(max-width:380px){
+
+
+header{
+
+padding-bottom:10px;
+
+}
+
+
+nav ul{
+
+gap:5px;
+
+}
+
+
+nav ul a{
+
+font-size:8px;
+
+}
+
+
+.church-logo{
+
+width:52px;
+
+height:52px;
+
+}
+
+
+.hero h1{
+
+font-size:28px;
+
+}
+
+
+.hero p{
+
+font-size:11px;
+
+}
+
+
+.countdown{
+
+gap:3px;
+
+}
+
+
+.countdown div{
+
+width:calc((100vw - 28px)/4);
+
+height:65px;
+
+font-size:8px;
+
+}
+
+
+.countdown span{
+
+font-size:17px;
+
+}
+
+}
+
+
+/* =====================================================
+TABLETS / IPADS
+===================================================== */
+
+@media(min-width:601px) and (max-width:1100px){
+
+
+.hero{
+
+min-height:calc(100svh - 100px);
+
+}
+
+
+.hero-image img{
+
+object-fit:contain;
+
+}
+
+
+.hero h1{
+
+font-size:clamp(45px,6vw,65px);
+
+}
+
+
+.hero p{
+
+font-size:17px;
+
+}
+
+
+.countdown div{
+
+width:90px;
+
+height:90px;
+
+}
+
+}
+
+
+/* =====================================================
+LARGE SCREENS
+===================================================== */
+
+@media(min-width:1400px){
+
+
+.hero-content{
+
+max-width:1400px;
+
+}
+
+
+.hero h1{
+
+font-size:80px;
+
+}
+
+
+.hero p{
+
+font-size:23px;
+
+}
+
+}
+
+
+/* =====================================================
+LANDSCAPE PHONES
+===================================================== */
+
+@media(max-height:500px) and (orientation:landscape){
+
+
+.hero{
+
+min-height:600px;
+
+}
+
+
+.hero-content{
+
+padding:30px 15px;
+
+}
+
+
+.hero h1{
+
+font-size:35px;
+
+}
+
+
+.hero p{
+
+font-size:13px;
+
+margin:10px auto;
+
+}
+
+
+.countdown{
+
+margin:15px auto;
+
+}
+
+
+.countdown div{
+
+height:65px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+HEADER
+========================= -->
+
+<header>
+
+<nav>
+
+<div class="church-logo">
+
+<div class="logo-glow"></div>
+
+<img src="logo.jpg" alt="Church Logo">
+
+</div>
+
+
+<ul>
+
+<li>
+<a href="#home">Home</a>
+</li>
+
+<li>
+<a href="#about">About</a>
+</li>
+
+<li>
+<a href="#conference">Conference</a>
+</li>
+
+<li>
+<a href="#gallery">Gallery</a>
+</li>
+
+<li>
+<a href="#contact">Contact</a>
+</li>
+
+</ul>
+
+</nav>
+
+</header>
+
+
+<!-- =========================
+HERO
+========================= -->
+
+<section class="hero" id="home">
+
+
+<!-- SHARP MAIN IMAGE -->
+
+<div class="hero-image">
+
+<img src="mcn0.jpg" alt="Kingdom Seeds Conference">
+
+</div>
+
+
+<!-- CONTENT -->
+
+<div class="hero-content">
+
+
+<h1>
+
+Kingdom Seeds
+
+<br>
+
+<span>
+
+Abundant Harvest
+
+</span>
+
+</h1>
+
+
+<p>
+
+"Now he that ministereth seed to the sower both minister bread for your food,
+and multiply your seed sown, and increase the fruits of your righteousness;)"
+
+<br>
+
+2 Corinthians 9:10 (KJV)
+
+</p>
+
+
+<div class="countdown">
+
+
+<div>
+
+<span id="days">0</span>
+
+Days
+
+</div>
+
+
+<div>
+
+<span id="hours">0</span>
+
+Hours
+
+</div>
+
+
+<div>
+
+<span id="minutes">0</span>
+
+Minutes
+
+</div>
+
+
+<div>
+
+<span id="seconds">0</span>
+
+Seconds
+
+</div>
+
+
+</div>
+
+
+<a href="#seed" class="btn">
+
+Sow Your Seed
+
+</a>
+
+
+</div>
+
+</section>
+
+
+<!-- =========================
+ABOUT
+========================= -->
+
+<section id="about">
+
+
+<h2>
+
+About The Conference
+
+</h2>
+
+
+<p>
+
+The Model Christian Network presents
+
+<strong>
+
+Kingdom Seeds 2026
+
+</strong>
+
+under the theme:
+
+
+<br><br>
+
+
+<strong>
+
+"Kingdom Seeds, Abundant Harvest"
+
+</strong>
+
+
+<br><br>
+
+
+The Seed Sowing Conference is a divine gathering designed to usher believers into the lifestyle of Kingdom Partnership through joyful, intentional, and sacrificial giving to God.
+
+
+<br><br>
+
+
+It is a season where faith is expressed through our seeds, hearts are aligned with God's Kingdom agenda, and lives are transformed as we participate in advancing the Gospel.
+
+
+<br><br>
+
+
+Here, we learn that seed is the language of faith. Every seed sown becomes an expression of trust in God and a commitment to seeing His Kingdom established on the earth.
+
+</p>
+
+</section>
+
+
+<!-- =========================
+CONFERENCE
+========================= -->
+
+<section id="conference">
+
+
+<h2>
+
+Conference Experience
+
+</h2>
+
+
+<div class="cards">
+
+
+<div class="card">
+
+
+<h3>
+
+Powerful Worship
+
+</h3>
+
+
+<p>
+
+Experience powerful moments of heartfelt worship that draw you into God's presence.
+
+As we lift our voices together, expect encounters that renew your spirit, deepen your devotion, and prepare your heart to respond to God's call.
+
+</p>
+
+</div>
+
+
+<div class="card">
+
+
+<h3>
+
+The Word
+
+</h3>
+
+
+<p>
+
+Be equipped with life-transforming teachings that reveal the power of biblical giving, Kingdom stewardship, and living a faith-filled life.
+
+Every session is designed to strengthen your faith and align your heart with God's purpose.
+
+</p>
+
+</div>
+
+
+<div class="card">
+
+
+<h3>
+
+Kingdom Seeds
+
+</h3>
+
+
+<p>
+
+Discover the significance of sowing into God's Kingdom with understanding and faith.
+
+Through inspired teachings and practical moments of giving, you will learn how your seed becomes a tool for Kingdom advancement and an act of partnership with God's divine agenda.
+
+</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- =========================
+SEED
+========================= -->
+
+<section id="seed">
+
+
+<h2>
+
+Sow Your Seed
+
+</h2>
+
+
+<p>
+
+Choose your preferred Mobile Money channel.
+
+</p>
+
+
+<div class="giving-box">
+
+
+<div class="give-card">
+
+
+<h3>
+
+Mobile Money
+
+</h3>
+
+
+<p>
+
+Select your network below.
+
+</p>
+
+
+<button class="give-btn" onclick="openMoMo()">
+
+Continue
+
+</button>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+GALLERY
+========================= -->
+
+<section id="gallery">
+
+
+<h2>
+
+Conference Gallery
+
+</h2>
+
+
+<p>
+
+Experience moments captured during Kingdom Seeds 2026 Conference.
+
+<br>
+
+New pictures will be uploaded throughout the conference.
+
+</p>
+
+
+<a href="https://photos.app.goo.gl/WCSqUbhdJcEMdfFS6"
+
+target="_blank"
+
+class="gallery-btn">
+
+View Photos
+
+</a>
+
+
+</section>
+
+
+<!-- =========================
+MOBILE MONEY POPUP
+========================= -->
+
+<div class="modal" id="momoModal">
+
+
+<div class="modal-content">
+
+
+<h3>
+
+Select Network
+
+</h3>
+
+
+<a href="tel:*170#"
+
+class="payment-option">
+
+MTN Mobile Money
+
+</a>
+
+
+<a href="tel:*110#"
+
+class="payment-option">
+
+Telecel Cash
+
+</a>
+
+
+<a href="tel:*110#"
+
+class="payment-option">
+
+AirtelTigo Money
+
+</a>
+
+
+<button class="close" onclick="closeMoMo()">
+
+Close
+
+</button>
+
+
+</div>
+
+</div>
+
+
+<!-- =========================
+FOOTER
+========================= -->
+
+<footer id="contact">
+
+
+<p>
+
+© 2026 Kingdom Seeds Conference
+
+<br>
+
+The Model Christian Network
+
+</p>
+
+
+</footer>
+
+
+<script>
+
+/* =========================
+COUNTDOWN
+========================= */
+
+let conferenceDate = new Date(
+
+"August 11, 2026 08:00:00"
+
+).getTime();
+
+
+let timer = setInterval(function(){
+
+
+let now = new Date().getTime();
+
+
+let distance = conferenceDate - now;
+
+
+if(distance < 0){
+
+clearInterval(timer);
+
+document.querySelector(".countdown").innerHTML =
+
+"Conference Has Started";
+
+return;
+
+}
+
+
+document.getElementById("days").innerHTML =
+
+Math.floor(distance/(1000*60*60*24));
+
+
+document.getElementById("hours").innerHTML =
+
+Math.floor(
+
+(distance%(1000*60*60*24))/(1000*60*60)
+
+);
+
+
+document.getElementById("minutes").innerHTML =
+
+Math.floor(
+
+(distance%(1000*60*60))/(1000*60)
+
+);
+
+
+document.getElementById("seconds").innerHTML =
+
+Math.floor(
+
+(distance%(1000*60))/1000
+
+);
+
+
+},1000);
+
+
+/* =========================
+MOBILE MONEY
+========================= */
+
+function openMoMo(){
+
+document.getElementById("momoModal").style.display="flex";
+
+}
+
+
+function closeMoMo(){
+
+document.getElementById("momoModal").style.display="none";
+
+}
+
+
+window.onclick=function(event){
+
+let modal=document.getElementById("momoModal");
+
+if(event.target===modal){
+
+modal.style.display="none";
+
+}
+
+};
+
+</script>
+
+
+</body>
+
+</html>
